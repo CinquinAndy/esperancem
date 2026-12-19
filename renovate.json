@@ -1,12 +1,18 @@
 {
 	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
-	"extends": ["config:recommended"],
+	"extends": ["config:recommended", "helpers:pinGitHubActionDigests"],
 	"timezone": "Europe/Paris",
 	"schedule": ["* 0-6 * * *"],
 	"dependencyDashboard": true,
 	"rangeStrategy": "bump",
 	"minimumReleaseAge": "3 days",
 	"internalChecksFilter": "strict",
+	"osvVulnerabilityAlerts": true,
+	"vulnerabilityAlerts": {
+		"enabled": true,
+		"minimumReleaseAge": null,
+		"schedule": ["at any time"]
+	},
 	"automerge": true,
 	"automergeType": "pr",
 	"automergeStrategy": "squash",
@@ -102,6 +108,11 @@
 			"description": "TypeScript 7 (réécriture native) est refusé par typescript-eslint, qui demande typescript <6.1.0. On reste sur 6.0.x jusqu'à ce que typescript-eslint l'accepte.",
 			"matchPackageNames": ["typescript"],
 			"allowedVersions": "<6.1"
+		},
+		{
+			"description": "Versions majeures : jamais de fusion automatique. Renovate ouvre la PR, la CI tourne, la fusion reste manuelle après lecture des notes de version. Règle placée en dernier pour l'emporter sur les autres.",
+			"matchUpdateTypes": ["major"],
+			"automerge": false
 		}
 	]
 }
