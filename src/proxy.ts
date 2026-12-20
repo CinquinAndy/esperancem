@@ -1,7 +1,8 @@
 import { type NextRequest, NextResponse } from 'next/server'
 
 /**
- * Jeton admin comparé sans sortie anticipée (le middleware tourne sur l'edge : pas de node:crypto).
+ * Jeton admin comparé sans sortie anticipée. Écrit quand ce fichier était un middleware sur l'edge (sans node:crypto) ;
+ * depuis Next 16, le proxy tourne sur Node.js, mais ce code n'a besoin d'aucune API propre à l'un ou à l'autre.
  * La durée ne dépend que de la longueur du jeton attendu. Secret absent : rien ne passe.
  */
 function isAdminToken(received: string | null, secret: string | undefined) {
@@ -14,9 +15,9 @@ function isAdminToken(received: string | null, secret: string | undefined) {
 }
 
 /**
- * Middleware to secure endpoints and prevent external access to sensitive data
+ * Proxy (ex-middleware, renommé par Next 16) to secure endpoints and prevent external access to sensitive data
  */
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
 	const { pathname } = request.nextUrl
 
 	// Block direct access to admin endpoints from external sources

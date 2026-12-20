@@ -42,12 +42,7 @@
 			"groupName": "next"
 		},
 		{
-			"description": "Next 16 reste de côté : il change l'image Open Graph (police par défaut différente, couverture absente). La migration (codemods lint et proxy, images.qualities, tsconfig) est prête sur la branche chore/next-16-pret. Les correctifs de la 15.5 (sécurité) continuent d'arriver.",
-			"matchPackageNames": ["next", "eslint-config-next", "/^@next\\//"],
-			"allowedVersions": "<16"
-		},
-		{
-			"description": "ESLint 10 casse eslint-config-next 15 (@rushstack/eslint-patch ne reconnaît pas ESLint 10). À lever avec le passage à Next 16.",
+			"description": "ESLint 10 reste de côté pour l'instant : il cassait eslint-config-next 15 (@rushstack/eslint-patch). eslint-config-next 16 l'accepte, le blocage sera levé dans une PR à part, après Next 16.",
 			"matchPackageNames": ["eslint", "@eslint/js"],
 			"allowedVersions": "<10"
 		},
