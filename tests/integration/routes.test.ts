@@ -212,6 +212,14 @@ describe('santé et premier rendu', () => {
 		expect(text).not.toContain(adminSecret)
 		expect(text).not.toContain('jeton-de-test-local')
 	})
+	test('/api/health/live : 200 sans lire PocketBase, même en panne', async () => {
+		await mode('pb=down')
+		const r = await fetch(`${site}/api/health/live`)
+		expect(r.status).toBe(200)
+		expect(r.headers.get('cache-control')).toContain('no-store')
+		expect(await r.json()).toEqual({ status: 'ok' })
+		expect(await writes()).toEqual([])
+	})
 	test('le HTML initial de l’accueil porte les vrais chiffres', async () => {
 		const html = await (await fetch(site + '/')).text()
 		const hidden = [...html.matchAll(/<span class="sr-only">([\d ]+)/g)].map(

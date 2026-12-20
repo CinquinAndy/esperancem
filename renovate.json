@@ -11,7 +11,8 @@
 	"vulnerabilityAlerts": {
 		"enabled": true,
 		"minimumReleaseAge": null,
-		"schedule": ["at any time"]
+		"schedule": ["at any time"],
+		"addLabels": ["security"]
 	},
 	"automerge": true,
 	"automergeType": "pr",
@@ -110,9 +111,29 @@
 			"allowedVersions": "<6.1"
 		},
 		{
-			"description": "Versions majeures : jamais de fusion automatique. Renovate ouvre la PR, la CI tourne, la fusion reste manuelle après lecture des notes de version. Règle placée en dernier pour l'emporter sur les autres.",
-			"matchUpdateTypes": ["major"],
+			"description": "Node de la CI (setup-node) : il doit rester celui de la production. Une PR de version majeure dit seulement si le site passe sur la nouvelle ligne.",
+			"matchDatasources": ["node-version"],
+			"matchPackageNames": ["node"],
+			"prBodyNotes": [
+				"La production tourne avec RAILPACK_NODE_VERSION (Coolify). Ne fusionner une nouvelle ligne de Node qu'en changeant cette variable en même temps."
+			]
+		},
+		{
+			"description": "Paquets en 0.x : une mineure peut tout casser (semver), elle attend une relecture. Les correctifs 0.x restent fusionnés seuls.",
+			"matchCurrentVersion": "<1.0.0",
+			"matchUpdateTypes": ["minor"],
 			"automerge": false
+		},
+		{
+			"description": "Remplacement d'un paquet par un autre : jamais de fusion automatique.",
+			"matchUpdateTypes": ["replacement"],
+			"automerge": false
+		},
+		{
+			"description": "Versions majeures : jamais de fusion automatique. Renovate ouvre la PR (étiquette major), la CI tourne, la fusion reste manuelle après lecture des notes de version. Règle placée en dernier pour l'emporter sur les autres.",
+			"matchUpdateTypes": ["major"],
+			"automerge": false,
+			"addLabels": ["major"]
 		}
 	]
 }

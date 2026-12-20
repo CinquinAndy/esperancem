@@ -29,6 +29,7 @@ test.describe('routes', () => {
 		'/opengraph-image',
 		'/about/opengraph-image',
 		'/api/health',
+		'/api/health/live',
 		'/api/wattpad-stats',
 		'/api/wattpad-stats/total',
 		'/api/wattpad-stats/coeurs-sombres',
