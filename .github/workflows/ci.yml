@@ -30,10 +30,16 @@ jobs:
       - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
         with:
           bun-version-file: package.json
+      # Même ligne de Node que la production (Railpack, RAILPACK_NODE_VERSION=22 dans Coolify) :
+      # le build et `next start` des tests d'intégration tournent comme en production.
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
-          node-version: 26.15.0
+          node-version: 22.24.0
       - run: bun install --frozen-lockfile
+      # Bloque la PR (fusions automatiques de Renovate comprises) dès qu'un avis élevé ou critique
+      # touche une dépendance. Pour voir aussi les avis modérés : `bun audit` en local.
+      - name: Audit des dépendances (avis élevés et critiques)
+        run: bun audit --audit-level=high
       - name: Mise en forme (Prettier)
         run: bun run format:check
       - name: Lint (ESLint)
