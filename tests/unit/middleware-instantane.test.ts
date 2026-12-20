@@ -22,6 +22,16 @@ describe('middleware', () => {
 		const csp = r.headers.get('content-security-policy')!
 		expect(csp).toContain("default-src 'self'")
 		expect(csp).toContain('https://umami.wadefade.fr')
+		for (const d of [
+			"object-src 'none'",
+			"base-uri 'self'",
+			"form-action 'self'",
+			"frame-ancestors 'none'",
+		])
+			expect(csp).toContain(d)
+		// Hors `next dev`, aucun eval autorisé ; X-XSS-Protection (obsolète) n'est plus envoyé.
+		expect(csp).not.toContain('unsafe-eval')
+		expect(r.headers.get('x-xss-protection')).toBeNull()
 	})
 
 	test('ancienne route /api/pocketbase : 404', async () => {

@@ -9,14 +9,6 @@ import { WattpadStatsService } from '@/services/pocketbase'
  */
 
 /**
- * Check if the current request is from an admin
- */
-export function isAdminRequest(request: Request): boolean {
-	const authHeader = request.headers.get('authorization')
-	return authHeader === `Bearer ${process.env.ADMIN_SECRET}`
-}
-
-/**
  * Get system health status
  */
 export async function getSystemHealth() {

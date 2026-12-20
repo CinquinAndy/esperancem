@@ -101,7 +101,8 @@ export async function GET() {
 		console.error('Error fetching all data:', error)
 		return NextResponse.json(
 			{
-				error: error instanceof Error ? error.message : 'Unknown error',
+				// Le détail reste dans les journaux du serveur : il peut citer PocketBase.
+				error: 'Data unavailable',
 				success: false,
 				timestamp: new Date().toISOString(),
 			},
