@@ -1,6 +1,7 @@
 import { ImageResponse } from 'next/og'
 
 import { getContentWithFallback } from '@/lib/content'
+import { couvertureOpenGraph, policesOpenGraph } from '@/lib/og'
 import { getDisplayStats } from '@/lib/wattpad-sync/display'
 import {
 	formatThousandsPlus,
@@ -20,22 +21,25 @@ export const revalidate = 3600
 // Image generation
 export default async function Image() {
 	// Chiffres : dernière valeur connue bonne (aucune lecture de Wattpad au rendu)
-	const [display, title, subtitle, author] = await Promise.all([
-		getDisplayStats(),
-		getContentWithFallback('opengraph', 'image', 'title', 'Cœurs Sombres'),
-		getContentWithFallback(
-			'opengraph',
-			'image',
-			'subtitle',
-			'Dark Romance sur Wattpad'
-		),
-		getContentWithFallback(
-			'opengraph',
-			'image',
-			'author',
-			'par Espérance Masson'
-		),
-	])
+	const [display, title, subtitle, author, couverture, fonts] =
+		await Promise.all([
+			getDisplayStats(),
+			getContentWithFallback('opengraph', 'image', 'title', 'Cœurs Sombres'),
+			getContentWithFallback(
+				'opengraph',
+				'image',
+				'subtitle',
+				'Dark Romance sur Wattpad'
+			),
+			getContentWithFallback(
+				'opengraph',
+				'image',
+				'author',
+				'par Espérance Masson'
+			),
+			couvertureOpenGraph(),
+			policesOpenGraph(),
+		])
 
 	const stats = display.books['coeurs-sombres']
 
@@ -76,10 +80,10 @@ export default async function Image() {
 					}}
 				>
 					<img
-						src='https://esperancem.fr/cover_on_book.jpg'
+						src={couverture}
 						alt='Couverture Cœurs Sombres'
-						width='240'
-						height='400'
+						width={240}
+						height={400}
 						style={{
 							borderRadius: '12px',
 						}}
@@ -302,6 +306,7 @@ export default async function Image() {
 		</div>,
 		{
 			...size,
+			fonts,
 		}
 	)
 }

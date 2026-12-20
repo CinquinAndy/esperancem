@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 
+import { policesOpenGraph, portraitOpenGraph } from '@/lib/og'
 import { getDisplayStats } from '@/lib/wattpad-sync/display'
 import {
 	formatThousandsPlus,
@@ -19,7 +20,12 @@ export const revalidate = 3600
 // Image generation
 export default async function Image() {
 	// Chiffres : dernière valeur connue bonne (aucune lecture de Wattpad au rendu)
-	const stats = (await getDisplayStats()).books['coeurs-sombres']
+	const [display, portrait, fonts] = await Promise.all([
+		getDisplayStats(),
+		portraitOpenGraph(),
+		policesOpenGraph(),
+	])
+	const stats = display.books['coeurs-sombres']
 
 	return new ImageResponse(
 		<div
@@ -58,10 +64,10 @@ export default async function Image() {
 					}}
 				>
 					<img
-						src='https://esperancem.fr/avatar.jpeg'
+						src={portrait}
 						alt='Espérance Masson'
-						width='280'
-						height='280'
+						width={280}
+						height={280}
 						style={{
 							aspectRatio: '1/1',
 							borderRadius: '50%',
@@ -325,6 +331,7 @@ export default async function Image() {
 		</div>,
 		{
 			...size,
+			fonts,
 		}
 	)
 }
