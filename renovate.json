@@ -111,14 +111,6 @@
 			"allowedVersions": "<6.1"
 		},
 		{
-			"description": "Node de la CI (setup-node) : il doit rester celui de la production. Une PR de version majeure dit seulement si le site passe sur la nouvelle ligne.",
-			"matchDatasources": ["node-version"],
-			"matchPackageNames": ["node"],
-			"prBodyNotes": [
-				"La production tourne avec RAILPACK_NODE_VERSION (Coolify). Ne fusionner une nouvelle ligne de Node qu'en changeant cette variable en même temps."
-			]
-		},
-		{
 			"description": "Paquets en 0.x : une mineure peut tout casser (semver), elle attend une relecture. Les correctifs 0.x restent fusionnés seuls.",
 			"matchCurrentVersion": "<1.0.0",
 			"matchUpdateTypes": ["minor"],
