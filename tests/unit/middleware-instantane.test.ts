@@ -53,6 +53,32 @@ describe('middleware', () => {
 			).status
 		).toBe(200)
 	})
+
+	test('admin depuis une autre origine : seul le jeton exact passe', () => {
+		const avant = process.env.ADMIN_SECRET
+		const ailleurs = (authorization: string) =>
+			middleware(
+				requete('/api/admin/wattpad-stats', {
+					authorization,
+					origin: 'https://ailleurs.example',
+				})
+			).status
+		try {
+			process.env.ADMIN_SECRET = 'secret-de-test-admin'
+			expect(ailleurs('Bearer secret-de-test-admin')).toBe(200)
+			for (const h of [
+				'Bearer secret-de-test-admi',
+				'Bearer secret-de-test-admin2',
+				'Bearer undefined',
+			])
+				expect(ailleurs(h)).toBe(403)
+			delete process.env.ADMIN_SECRET
+			expect(ailleurs('Bearer undefined')).toBe(403)
+		} finally {
+			if (avant === undefined) delete process.env.ADMIN_SECRET
+			else process.env.ADMIN_SECRET = avant
+		}
+	})
 })
 
 describe('faux PocketBase des tests', () => {
