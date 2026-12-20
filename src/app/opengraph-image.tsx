@@ -82,8 +82,8 @@ export default async function Image() {
 					<img
 						src={couverture}
 						alt='Couverture Cœurs Sombres'
-						width='240'
-						height='400'
+						width={240}
+						height={400}
 						style={{
 							borderRadius: '12px',
 						}}

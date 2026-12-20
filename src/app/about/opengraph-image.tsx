@@ -66,8 +66,8 @@ export default async function Image() {
 					<img
 						src={portrait}
 						alt='Espérance Masson'
-						width='280'
-						height='280'
+						width={280}
+						height={280}
 						style={{
 							aspectRatio: '1/1',
 							borderRadius: '50%',
