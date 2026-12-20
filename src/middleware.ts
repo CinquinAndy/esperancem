@@ -1,6 +1,19 @@
 import { type NextRequest, NextResponse } from 'next/server'
 
 /**
+ * Jeton admin comparé sans sortie anticipée (le middleware tourne sur l'edge : pas de node:crypto).
+ * La durée ne dépend que de la longueur du jeton attendu. Secret absent : rien ne passe.
+ */
+function isAdminToken(received: string | null, secret: string | undefined) {
+	if (!received || !secret) return false
+	const expected = `Bearer ${secret}`
+	let diff = received.length ^ expected.length
+	for (let i = 0; i < expected.length; i++)
+		diff |= (received.charCodeAt(i) || 0) ^ expected.charCodeAt(i)
+	return diff === 0
+}
+
+/**
  * Middleware to secure endpoints and prevent external access to sensitive data
  */
 export function middleware(request: NextRequest) {
@@ -14,7 +27,7 @@ export function middleware(request: NextRequest) {
 
 		// Allow only same-origin requests or requests with valid admin secret
 		const authHeader = request.headers.get('authorization')
-		const isAdminRequest = authHeader === `Bearer ${process.env.ADMIN_SECRET}`
+		const isAdminRequest = isAdminToken(authHeader, process.env.ADMIN_SECRET)
 
 		if (!isAdminRequest && origin && origin !== `https://${host}`) {
 			return NextResponse.json({ error: 'Access denied' }, { status: 403 })
@@ -33,13 +46,15 @@ export function middleware(request: NextRequest) {
 	response.headers.set('X-Frame-Options', 'DENY')
 	response.headers.set('X-Content-Type-Options', 'nosniff')
 	response.headers.set('Referrer-Policy', 'origin-when-cross-origin')
-	response.headers.set('X-XSS-Protection', '1; mode=block')
 
 	// Content Security Policy
 	// Umami (src/app/layout.tsx) : le script vient de umami.wadefade.fr et y envoie les visites (/api/send).
+	// 'unsafe-inline' reste : Next injecte des scripts en ligne et les pages sont prérendues (pas de nonce possible).
+	// 'unsafe-eval' seulement avec `next dev` (React s'en sert en développement) ; le build de production n'en a pas besoin.
+	const evalDev = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : ''
 	response.headers.set(
 		'Content-Security-Policy',
-		"default-src 'self'; script-src 'self' 'unsafe-eval' 'unsafe-inline' https://umami.wadefade.fr; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.esperancem.fr https://umami.wadefade.fr;"
+		`default-src 'self'; script-src 'self'${evalDev} 'unsafe-inline' https://umami.wadefade.fr; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.esperancem.fr https://umami.wadefade.fr; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';`
 	)
 
 	return response

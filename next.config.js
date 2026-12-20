@@ -40,6 +40,16 @@ const nextConfig = {
 						key: 'Referrer-Policy',
 						value: 'origin-when-cross-origin',
 					},
+					// HTTPS seulement pendant un an. Sans includeSubDomains : *.esperancem.fr pointe sur le serveur
+					// et rien ne garantit que chaque sous-domaine sert du HTTPS.
+					{
+						key: 'Strict-Transport-Security',
+						value: 'max-age=31536000',
+					},
+					{
+						key: 'Permissions-Policy',
+						value: 'camera=(), microphone=(), geolocation=()',
+					},
 				],
 				source: '/(.*)',
 			},

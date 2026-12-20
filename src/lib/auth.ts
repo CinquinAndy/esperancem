@@ -2,6 +2,7 @@
  * Centralized authentication utilities
  * Eliminates duplication of auth logic across API routes
  */
+import { createHash, timingSafeEqual } from 'node:crypto'
 
 export interface AuthResult {
 	authorized: boolean
@@ -9,19 +10,13 @@ export interface AuthResult {
 }
 
 /**
- * Verify Vercel cron job authentication
+ * Comparaison en temps constant : on compare les empreintes SHA-256 (même longueur)
+ * pour que la durée ne dise rien du nombre de caractères justes.
  */
-export function verifyVercelCron(request: Request): AuthResult {
-	const isVercelCron = request.headers.get('x-vercel-cron') === '1'
-
-	if (isVercelCron) {
-		return { authorized: true }
-	}
-
-	return {
-		authorized: false,
-		error: 'Not a Vercel cron job',
-	}
+function sameSecret(received: string, expected: string): boolean {
+	const a = createHash('sha256').update(received).digest()
+	const b = createHash('sha256').update(expected).digest()
+	return timingSafeEqual(a, b)
 }
 
 /**
@@ -42,7 +37,7 @@ export function verifyBearerToken(
 		}
 	}
 
-	if (authHeader !== `Bearer ${secret}`) {
+	if (!authHeader || !sameSecret(authHeader, `Bearer ${secret}`)) {
 		return {
 			authorized: false,
 			error: 'Invalid authorization header',
@@ -64,18 +59,4 @@ export function verifyAdminAuth(request: Request): AuthResult {
  */
 export function verifyRevalidationAuth(request: Request): AuthResult {
 	return verifyBearerToken(request, 'REVALIDATE_SECRET', 'Revalidation secret')
-}
-
-/**
- * Verify cron job authentication (supports both Vercel cron and manual with secret)
- */
-export function verifyCronAuth(request: Request): AuthResult {
-	// First check if it's a Vercel cron job
-	const vercelResult = verifyVercelCron(request)
-	if (vercelResult.authorized) {
-		return vercelResult
-	}
-
-	// If not Vercel cron, check for manual authentication
-	return verifyRevalidationAuth(request)
 }
