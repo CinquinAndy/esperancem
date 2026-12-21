@@ -76,7 +76,7 @@ export class SiteContentService {
 	static async getPageContent(
 		page: string
 	): Promise<Record<string, SiteContent[]>> {
-		const content = await this.getContent(page)
+		const content = await SiteContentService.getContent(page)
 		const grouped: Record<string, SiteContent[]> = {}
 
 		content.forEach(item => {
@@ -391,7 +391,7 @@ export class WattpadStatsService {
 		parts: string
 	}): Promise<WattpadStats | null> {
 		// Default to 'coeurs-sombres' for backward compatibility
-		return this.updateBookStats({
+		return WattpadStatsService.updateBookStats({
 			book: 'coeurs-sombres',
 			...stats,
 		})
@@ -453,7 +453,7 @@ export class SiteSettingsService {
 	 * Get setting value by key
 	 */
 	static async getSettingValue(key: string): Promise<string | null> {
-		const setting = await this.getSetting(key)
+		const setting = await SiteSettingsService.getSetting(key)
 		return setting?.value || null
 	}
 }

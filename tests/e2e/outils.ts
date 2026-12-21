@@ -43,7 +43,7 @@ export async function preparer(
 				return t
 			}
 		}
-		// eslint-disable-next-line no-global-assign
+		// biome-ignore lint/suspicious/noGlobalAssign: horloge figée dans la page pour des captures stables.
 		Date = DateFigee as DateConstructor
 	}, heure)
 	await page.route('**/*', route => {

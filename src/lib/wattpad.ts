@@ -48,8 +48,8 @@ export function formatWattpadStatExact(value: string): string {
 	if (!value || value === '0') return '85,000'
 
 	// If value is already a plain number (exact from API), format it directly
-	const plainNumber = parseInt(value.replace(/[^\d]/g, ''))
-	if (!isNaN(plainNumber) && plainNumber > 0) {
+	const plainNumber = parseInt(value.replace(/[^\d]/g, ''), 10)
+	if (!Number.isNaN(plainNumber) && plainNumber > 0) {
 		return plainNumber.toLocaleString('fr-FR')
 	}
 

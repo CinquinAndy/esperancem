@@ -162,6 +162,7 @@ export function TurbulentBackground() {
 				return
 			}
 
+			// biome-ignore lint/correctness/useHookAtTopLevel: méthode WebGL (WebGLRenderingContext.useProgram), pas un hook React.
 			gl.useProgram(program)
 			programRef.current = program
 

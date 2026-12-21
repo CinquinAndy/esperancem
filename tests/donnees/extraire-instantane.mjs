@@ -231,7 +231,7 @@ const instantane = {
 	wattpad_rankings,
 	wattpad_stats,
 }
-writeFileSync(sortie, JSON.stringify(instantane, null, '\t') + '\n')
+writeFileSync(sortie, `${JSON.stringify(instantane, null, '\t')}\n`)
 console.log(
 	`${sortie} : ${site_content.length} contenus, ${social_links.length} réseaux, ${wattpad_rankings.length} classements`
 )

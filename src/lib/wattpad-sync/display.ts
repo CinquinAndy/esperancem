@@ -52,6 +52,7 @@ const shared = globalThis as typeof globalThis & {
 		memory: Partial<Record<BookType, KnownStats>>
 	}
 }
+// biome-ignore lint/suspicious/noAssignInExpressions: état partagé par le processus, créé une seule fois (??=) et relu aussitôt.
 const processState = (shared.__wattpadDisplay ??= { cached: null, memory: {} })
 const memory = processState.memory
 

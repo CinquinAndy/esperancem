@@ -98,6 +98,7 @@ function emptyState(): SyncState {
 		persisted: {},
 	}
 }
+// biome-ignore lint/suspicious/noAssignInExpressions: état partagé par le processus, créé une seule fois (??=) et relu aussitôt.
 const sync = (shared.__wattpadSync ??= { running: null, state: emptyState() })
 const state = sync.state
 

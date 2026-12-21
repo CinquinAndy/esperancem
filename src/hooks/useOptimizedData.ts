@@ -95,6 +95,7 @@ export function useOptimizedData(): UseOptimizedDataReturn {
 
 	const refresh = () => fetchData(true)
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: chargement unique au montage. fetchData est recréée à chaque rendu : la mettre dans les dépendances relancerait la requête à chaque rendu.
 	useEffect(() => {
 		fetchData()
 	}, [])

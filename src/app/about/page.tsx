@@ -109,6 +109,7 @@ export default async function About() {
 						/>
 					</div>
 					<div className='lg:pl-20'>
+						{/* biome-ignore lint/a11y/noRedundantRoles: Tailwind retire les puces (list-style: none), et Safari avec VoiceOver ne lit alors plus la liste comme une liste sans ce rôle explicite. */}
 						<ul role='list'>
 							{socialLinks.map(link => (
 								<SocialLink

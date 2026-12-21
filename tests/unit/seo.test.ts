@@ -15,6 +15,7 @@ import { resetDisplayMemory } from '@/lib/wattpad-sync/display'
 
 // Chiffres posés dans le cache de 30 s de getDisplayStats (partagé par le processus) : pas de PocketBase.
 const LECTURES = 366_425
+// biome-ignore lint/suspicious/noAssignInExpressions: même état partagé que display.ts, créé s'il manque (??=).
 const etat = ((globalThis as any).__wattpadDisplay ??= {
 	cached: null,
 	memory: {},

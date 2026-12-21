@@ -95,8 +95,8 @@ function StatItem({ label, value }: StatItemProps) {
 		if (!val || val === '0') return 0
 
 		// If value is already a plain number (exact from API), use it directly
-		const plainNumber = parseInt(val.replace(/[^\d]/g, ''))
-		if (!isNaN(plainNumber) && plainNumber > 0 && !/[kmb]/i.test(val)) {
+		const plainNumber = parseInt(val.replace(/[^\d]/g, ''), 10)
+		if (!Number.isNaN(plainNumber) && plainNumber > 0 && !/[kmb]/i.test(val)) {
 			return plainNumber
 		}
 

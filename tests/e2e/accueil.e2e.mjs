@@ -77,7 +77,7 @@ async function demarrer() {
 		method: 'POST',
 	})
 	for (let i = 0; i < 40; i++) {
-		const html = await (await fetch(base + '/')).text()
+		const html = await (await fetch(`${base}/`)).text()
 		if (JSON.stringify(etiquettesServeur(html)) === JSON.stringify(ATTENDUS))
 			return
 		await pause(500)
@@ -171,7 +171,7 @@ let navigateur
 try {
 	if (autonome) await demarrer()
 	navigateur = await chromium.launch()
-	const html = await (await fetch(base + '/')).text()
+	const html = await (await fetch(`${base}/`)).text()
 	const attendus = autonome ? ATTENDUS : etiquettesServeur(html)
 
 	await verifier(
@@ -199,7 +199,7 @@ try {
 
 	{
 		const { contexte, page } = await ouvrir(navigateur, { js: false })
-		await page.goto(base + '/', { waitUntil: 'load' })
+		await page.goto(`${base}/`, { waitUntil: 'load' })
 		await verifier(
 			'sans JavaScript : les compteurs affichent les vrais chiffres',
 			async () => {
@@ -214,7 +214,7 @@ try {
 		// Fenêtre assez haute pour que tout soit à l'écran dès le chargement : aucun compteur ne doit passer par 0.
 		const { contexte, page } = await ouvrir(navigateur, { hauteur: 7800 })
 		const releves = []
-		await page.goto(base + '/', { waitUntil: 'commit' })
+		await page.goto(`${base}/`, { waitUntil: 'commit' })
 		const fin = Date.now() + 5000 // couvre hydratation + 300 ms + 1 s de comptage éventuel
 		while (Date.now() < fin) {
 			try {
@@ -240,7 +240,7 @@ try {
 	let normal
 	{
 		const { contexte, nonGet, page } = await ouvrir(navigateur)
-		await page.goto(base + '/', { waitUntil: 'load' })
+		await page.goto(`${base}/`, { waitUntil: 'load' })
 		await pause(1500) // hydratation et premier passage de l'observateur
 		const avant = await lireCompteurs(page)
 		await toutVoir(page)
@@ -286,7 +286,7 @@ try {
 
 	{
 		const { contexte, page } = await ouvrir(navigateur, { bloquerApi: true })
-		await page.goto(base + '/', { waitUntil: 'load' })
+		await page.goto(`${base}/`, { waitUntil: 'load' })
 		await pause(1500)
 		await toutVoir(page)
 		const bloque = valeurs(await lireCompteurs(page))
@@ -301,7 +301,7 @@ try {
 		const { contexte, page } = await ouvrir(navigateur, {
 			reducedMotion: 'reduce',
 		})
-		await page.goto(base + '/', { waitUntil: 'load' })
+		await page.goto(`${base}/`, { waitUntil: 'load' })
 		await pause(1500)
 		const reduit = valeurs(await lireCompteurs(page))
 		await verifier(
