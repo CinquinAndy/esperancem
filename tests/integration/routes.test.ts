@@ -221,7 +221,7 @@ describe('santé et premier rendu', () => {
 		expect(await writes()).toEqual([])
 	})
 	test('le HTML initial de l’accueil porte les vrais chiffres', async () => {
-		const html = await (await fetch(site + '/')).text()
+		const html = await (await fetch(`${site}/`)).text()
 		const hidden = [...html.matchAll(/<span class="sr-only">([\d ]+)/g)].map(
 			m => Number(m[1].replace(/ /g, ''))
 		)
@@ -241,7 +241,7 @@ describe('en-têtes et données structurées', () => {
 			?.slice(1) ?? []
 
 	test('la CSP autorise Umami pour le script et l’envoi, et nulle part ailleurs', async () => {
-		const r = await fetch(site + '/')
+		const r = await fetch(`${site}/`)
 		expect(await r.text()).toContain(`${umami}/script.js`)
 		const csp = r.headers.get('content-security-policy')!
 		expect(directive(csp, 'script-src')).toContain(umami)

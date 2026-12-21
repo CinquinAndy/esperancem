@@ -1,4 +1,4 @@
-import { type Metadata } from 'next'
+import type { Metadata } from 'next'
 import { Alex_Brush } from 'next/font/google'
 import Script from 'next/script'
 

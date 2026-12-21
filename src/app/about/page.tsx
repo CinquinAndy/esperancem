@@ -1,4 +1,4 @@
-import { type Metadata } from 'next'
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -12,11 +12,12 @@ import {
 import { WattpadStatsProvider } from '@/contexts/WattpadStatsContext'
 import portraitImage from '@/images/avatar.jpeg'
 import bookCover from '@/images/photos/cover_on_book.jpg'
-// Import for the new book cover
-const newBookCover = '/au_prix_du_silence_cover.png'
 import { getContentWithFallback, getSocialLinks } from '@/lib/content'
 import { generateAboutMetadata } from '@/lib/metadata'
 import { getDisplayStats } from '@/lib/wattpad-sync/display'
+
+// Couverture du nouveau livre (fichier de public/)
+const newBookCover = '/au_prix_du_silence_cover.png'
 
 function SocialLink({
 	children,
@@ -108,6 +109,7 @@ export default async function About() {
 						/>
 					</div>
 					<div className='lg:pl-20'>
+						{/* biome-ignore lint/a11y/noRedundantRoles: Tailwind retire les puces (list-style: none), et Safari avec VoiceOver ne lit alors plus la liste comme une liste sans ce rôle explicite. */}
 						<ul role='list'>
 							{socialLinks.map(link => (
 								<SocialLink

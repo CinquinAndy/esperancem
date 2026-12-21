@@ -103,7 +103,7 @@ export async function getPageContent(
 	page: string
 ): Promise<Record<string, SiteContent[]>> {
 	// Utiliser le cache global si disponible
-	if (globalContentCache && globalContentCache[page]) {
+	if (globalContentCache?.[page]) {
 		return globalContentCache[page]
 	}
 

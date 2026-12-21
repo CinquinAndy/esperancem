@@ -1,10 +1,5 @@
 import { afterAll, beforeEach, describe, expect, test } from 'bun:test'
 import PocketBase, { ClientResponseError } from 'pocketbase'
-
-import type { SourceResult } from '@/lib/wattpad-sync/source'
-import type { StatsStore, StoredRecord } from '@/lib/wattpad-sync/store'
-import type { BookCounts } from '@/lib/wattpad-sync/types'
-
 import { BOOKS } from '@/lib/wattpad-sync/books'
 import {
 	computeDisplayStats,
@@ -12,6 +7,8 @@ import {
 	resetDisplayMemory,
 } from '@/lib/wattpad-sync/display'
 import { buildHealth } from '@/lib/wattpad-sync/health'
+import type { SourceResult } from '@/lib/wattpad-sync/source'
+import type { StatsStore, StoredRecord } from '@/lib/wattpad-sync/store'
 import {
 	createPocketBaseStore,
 	readHistoryRecord,
@@ -26,6 +23,7 @@ import {
 	resetSyncState,
 	runSync,
 } from '@/lib/wattpad-sync/sync'
+import type { BookCounts } from '@/lib/wattpad-sync/types'
 
 import { startStub } from '../integration/stub'
 

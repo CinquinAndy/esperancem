@@ -7,6 +7,7 @@ import { load } from 'cheerio'
 
 import { instantane } from './outils'
 
+// biome-ignore lint/correctness/noEmptyPattern: Playwright exige un objet déstructuré en premier argument.
 test.beforeEach(({}, info) => {
 	test.skip(info.project.name !== 'bureau', 'indépendant de la taille d’écran')
 })

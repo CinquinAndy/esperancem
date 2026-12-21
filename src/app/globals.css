@@ -166,6 +166,7 @@ body::before {
 /* High quality image optimizations */
 img {
 	image-rendering: -webkit-optimize-contrast;
+	/* biome-ignore lint/suspicious/noDuplicateProperties: repli voulu, le navigateur garde la dernière valeur qu'il comprend. */
 	image-rendering: crisp-edges;
 	backface-visibility: hidden;
 	transform: translateZ(0);
@@ -173,7 +174,10 @@ img {
 
 /* Specific improvement for book covers */
 [alt*='Couverture'] {
+	/* biome-ignore lint/complexity/noImportantStyles: passe devant le image-rendering de la règle img, sans changer le rendu actuel. */
 	image-rendering: high-quality !important;
+	/* biome-ignore lint/suspicious/noDuplicateProperties: repli voulu, le navigateur garde la dernière valeur qu'il comprend. */
+	/* biome-ignore lint/complexity/noImportantStyles: même raison que la ligne précédente. */
 	image-rendering: -webkit-optimize-contrast !important;
 	-webkit-backface-visibility: hidden;
 	-webkit-transform: translateZ(0);
@@ -187,6 +191,7 @@ img {
 
 /* Sharpness effect on hover */
 [alt*='Couverture']:hover {
+	/* biome-ignore lint/correctness/noUnknownFunction: sharpen() n'existe pas, donc les navigateurs ignorent toute la déclaration. La corriger activerait un filtre au survol qui ne s'applique pas aujourd'hui : le rendu changerait. */
 	filter: contrast(1.05) saturate(1.1) brightness(1.02) sharpen(0.1);
 	transition: filter 300ms ease-in-out;
 }

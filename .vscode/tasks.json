@@ -2,9 +2,9 @@
 	"version": "2.0.0",
 	"tasks": [
 		{
-			"label": "Run ESLint Fix",
+			"label": "Biome : lint et mise en forme",
 			"type": "shell",
-			"command": "npm run lint:fix",
+			"command": "bun run check:fix",
 			"group": "build",
 			"presentation": {
 				"reveal": "silent",

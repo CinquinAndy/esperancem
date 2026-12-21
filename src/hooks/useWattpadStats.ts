@@ -73,6 +73,7 @@ export function useWattpadStats() {
 
 	const refreshStats = () => fetchStats(true)
 
+	// biome-ignore lint/correctness/useExhaustiveDependencies: chargement au montage puis toutes les 6 h. fetchStats est recréée à chaque rendu : la mettre dans les dépendances relancerait la requête et l'intervalle à chaque rendu.
 	useEffect(() => {
 		fetchStats()
 

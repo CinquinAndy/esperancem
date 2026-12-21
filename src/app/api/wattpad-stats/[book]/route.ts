@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
 
 import { toLegacyStats } from '@/app/actions/wattpad-stats'
 import { createErrorResponse, createSuccessResponse } from '@/lib/utils'

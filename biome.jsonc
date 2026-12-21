@@ -1,0 +1,111 @@
+{
+	"$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+	// Biome remplace ESLint et Prettier : lint, mise en forme et tri des imports.
+	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
+	"files": {
+		"ignoreUnknown": true,
+		// Pages Wattpad enregistrées telles quelles : les tests les lisent avec cheerio, on n'y touche pas.
+		"includes": ["**", "!tests/fixtures"]
+	},
+	// Même style que l'ancien prettier.config.js : tabulations, 80 colonnes, apostrophes, pas de points-virgules.
+	"formatter": {
+		"enabled": true,
+		"indentStyle": "tab",
+		"indentWidth": 2,
+		"lineEnding": "lf",
+		"lineWidth": 80
+	},
+	"javascript": {
+		"formatter": {
+			"arrowParentheses": "asNeeded",
+			"bracketSameLine": false,
+			"bracketSpacing": true,
+			"jsxQuoteStyle": "single",
+			"quoteProperties": "asNeeded",
+			"quoteStyle": "single",
+			"semicolons": "asNeeded",
+			"trailingCommas": "es5"
+		}
+	},
+	"css": {
+		"parser": { "tailwindDirectives": true },
+		"formatter": { "quoteStyle": "single" }
+	},
+	"yaml": { "formatter": { "quoteStyle": "single" } },
+	"linter": {
+		"enabled": true,
+		// Équivalent de eslint-config-next (core-web-vitals) : règles Next.js, React (hooks, clés, JSX) et a11y du préréglage.
+		"domains": { "next": "recommended", "react": "recommended" },
+		"rules": {
+			"preset": "recommended",
+			"nursery": {
+				// Remplace le tri des classes de prettier-plugin-tailwindcss (même ordre sur tout le dépôt).
+				"useTailwindSortedClasses": "error"
+			},
+			"security": {
+				// Le contenu éditorial vient de PocketBase en HTML (titres, paragraphes, liens) et du JSON-LD :
+				// l'injection est le fonctionnement voulu du site. ESLint ne le signalait pas non plus.
+				"noDangerouslySetInnerHtml": "off"
+			},
+			"style": {
+				// Les assertions non nulles `!` sont autorisées comme avec eslint-config-next/typescript.
+				// La correction automatique de Biome (`?.`) changerait le comportement (undefined au lieu d'une erreur).
+				"noNonNullAssertion": "off"
+			},
+			"complexity": {
+				// Les services PocketBase sont des classes statiques appelées partout (PocketBaseService.x) :
+				// les transformer en modules change l'API, hors du sujet de cette migration.
+				"noStaticOnlyClass": "off"
+			},
+			"suspicious": {
+				// Même règle qu'avant avec ESLint.
+				"noConsole": {
+					"level": "error",
+					"options": { "allow": ["warn", "error", "info"] }
+				},
+				// Désactivée avant avec ESLint (@typescript-eslint/no-explicit-any).
+				"noExplicitAny": "off"
+			}
+		}
+	},
+	"assist": {
+		"enabled": true,
+		"actions": {
+			"source": {
+				// Remplace perfectionist/sort-imports.
+				"organizeImports": "on"
+			}
+		}
+	},
+	"overrides": [
+		{
+			// Remplace perfectionist/sort-objects et sort-enums, limité au code comme avant (pas les JSON).
+			"includes": ["**/*.{js,mjs,cjs,ts,tsx}"],
+			"assist": {
+				"actions": {
+					"source": { "useSortedKeys": "on", "useSortedEnumMembers": "on" }
+				}
+			}
+		},
+		{
+			// Scripts et tests en ligne de commande : console.log est leur sortie normale.
+			"includes": ["scripts/**", "tests/**"],
+			"linter": { "rules": { "suspicious": { "noConsole": "off" } } }
+		},
+		{
+			// Images Open Graph rendues en PNG par next/og (Satori) : ni next/image ni accessibilité dans une image.
+			"includes": ["src/app/**/opengraph-image.tsx"],
+			"linter": {
+				"rules": {
+					"a11y": { "noSvgWithoutTitle": "off" },
+					"performance": { "noImgElement": "off" }
+				}
+			}
+		},
+		{
+			// Fichiers SVG servis comme images : le texte alternatif est porté par la balise qui les affiche.
+			"includes": ["**/*.svg"],
+			"linter": { "rules": { "a11y": { "noSvgWithoutTitle": "off" } } }
+		}
+	]
+}
