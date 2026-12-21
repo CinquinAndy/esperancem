@@ -38,13 +38,8 @@
 	"packageRules": [
 		{
 			"description": "Next.js et ses paquets liés, ensemble.",
-			"matchPackageNames": ["next", "eslint-config-next", "/^@next\\//"],
+			"matchPackageNames": ["next", "/^@next\\//"],
 			"groupName": "next"
-		},
-		{
-			"description": "ESLint 10 reste de côté pour l'instant : il cassait eslint-config-next 15 (@rushstack/eslint-patch). eslint-config-next 16 l'accepte, le blocage sera levé dans une PR à part, après Next 16.",
-			"matchPackageNames": ["eslint", "@eslint/js"],
-			"allowedVersions": "<10"
 		},
 		{
 			"description": "React, React DOM et leurs types, ensemble.",
@@ -61,22 +56,9 @@
 			"matchPackageNames": [
 				"tailwindcss",
 				"/^@tailwindcss\\//",
-				"prettier-plugin-tailwindcss",
 				"tailwind-merge"
 			],
 			"groupName": "tailwind"
-		},
-		{
-			"description": "ESLint, ses configurations et ses plugins.",
-			"matchPackageNames": [
-				"eslint",
-				"/^@eslint\\//",
-				"typescript-eslint",
-				"/^@typescript-eslint\\//",
-				"/^eslint-plugin-/",
-				"eslint-config-prettier"
-			],
-			"groupName": "eslint"
 		},
 		{
 			"description": "MDX.",
