@@ -1,4 +1,4 @@
-import { type Metadata } from 'next'
+import type { Metadata } from 'next'
 
 import { getDisplayStats } from './wattpad-sync/display'
 import { formatThousandsPlus } from './wattpad-sync/format'

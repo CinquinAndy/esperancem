@@ -1,5 +1,5 @@
 import { revalidatePath } from 'next/cache'
-import { NextRequest, NextResponse } from 'next/server'
+import { type NextRequest, NextResponse } from 'next/server'
 
 import { getWattpadStats } from '@/app/actions/wattpad-stats'
 import { verifyAdminAuth } from '@/lib/auth'

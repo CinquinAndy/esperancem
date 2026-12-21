@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+
 /**
  * Refait l'instantané PocketBase des tests (tests/donnees/pocketbase-instantane.json) à partir du site en
  * production : la lecture anonyme de PocketBase est refusée (403), on relit donc le HTML public rendu par
@@ -9,10 +10,11 @@
  * Les dates sont figées : les chiffres Wattpad sont datés après le relevé committé
  * (src/data/wattpad-releve.json) pour que l'affichage les retienne, quel que soit le jour du test.
  */
-import { load } from 'cheerio'
+
 import { writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { load } from 'cheerio'
 
 const base = (process.argv[2] || 'https://esperancem.fr').replace(/\/$/, '')
 const sortie = join(

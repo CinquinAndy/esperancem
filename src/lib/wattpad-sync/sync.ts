@@ -1,13 +1,11 @@
 import type { BookType } from '@/lib/pocketbase'
-
-import type { SourceResult } from './source'
-import type { StatsStore, StoredRecord } from './store'
-import type { BookCounts, KnownStats } from './types'
-
 import { BOOKS, type BookConfig } from './books'
 import { chooseKnown, invalidateDisplayCache, loadSnapshot } from './display'
+import type { SourceResult } from './source'
 import { fetchBookCounts } from './source'
+import type { StatsStore, StoredRecord } from './store'
 import { createPocketBaseStore } from './store'
+import type { BookCounts, KnownStats } from './types'
 import {
 	anomalies,
 	implausibility,

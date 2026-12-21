@@ -1,4 +1,4 @@
-import { type Metadata } from 'next'
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 
@@ -6,15 +6,13 @@ import { toLegacyStats } from '@/app/actions/wattpad-stats'
 import { Button } from '@/components/Button'
 import { Container } from '@/components/Container'
 import {
+	EmailIcon,
 	InstagramIcon,
 	TikTokIcon,
 	WattpadIcon,
-	EmailIcon,
 } from '@/components/SocialIcons'
 import { WattpadStats } from '@/components/WattpadStats'
 import bookCover from '@/images/photos/cover_on_book.jpg'
-// Import for the new book cover
-const newBookCover = '/au_prix_du_silence_cover.png'
 import {
 	getContent,
 	getSeoMetadata,
@@ -23,6 +21,9 @@ import {
 } from '@/lib/content'
 import { getDisplayStats } from '@/lib/wattpad-sync/display'
 import { formatThousandsPlus } from '@/lib/wattpad-sync/format'
+
+// Couverture du nouveau livre (fichier de public/)
+const newBookCover = '/au_prix_du_silence_cover.png'
 
 // ISR : régénérée au plus tard toutes les heures (la synchro la rafraîchit aussi dès qu'un chiffre change)
 export const revalidate = 3600

@@ -1,20 +1,18 @@
 // Scénarios de la quatrième relecture : vrai runSync, PocketBase en mémoire, Wattpad simulé, un relevé
 // toutes les 6 h. Rythme réel : Cœurs sombres +100 lectures par relevé, Au prix du silence +40.
 import { beforeEach, describe, expect, test } from 'bun:test'
-
-import type {
-	StatsStore,
-	StoredHistory,
-	StoredRecord,
-} from '@/lib/wattpad-sync/store'
-import type { BookCounts } from '@/lib/wattpad-sync/types'
-
 import {
 	computeDisplayStats,
 	loadSnapshot,
 	resetDisplayMemory,
 } from '@/lib/wattpad-sync/display'
+import type {
+	StatsStore,
+	StoredHistory,
+	StoredRecord,
+} from '@/lib/wattpad-sync/store'
 import { resetSyncState, runSync } from '@/lib/wattpad-sync/sync'
+import type { BookCounts } from '@/lib/wattpad-sync/types'
 import { SEVERE_CONFIRMATION_MS } from '@/lib/wattpad-sync/validation'
 
 const snapshot = loadSnapshot()

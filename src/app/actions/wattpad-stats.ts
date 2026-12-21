@@ -1,9 +1,8 @@
 import type { BookType } from '@/lib/pocketbase'
-import type { KnownStats } from '@/lib/wattpad-sync/types'
-
 import { getDisplayStats } from '@/lib/wattpad-sync/display'
 import { formatWattpadShort } from '@/lib/wattpad-sync/format'
 import { runSync, type SyncReport } from '@/lib/wattpad-sync/sync'
+import type { KnownStats } from '@/lib/wattpad-sync/types'
 
 // Module serveur ordinaire (plus de « use server ») : rien ici n'est appelable depuis le navigateur.
 

@@ -4,10 +4,10 @@ import NumberFlow from '@number-flow/react'
 import { type RefObject, useEffect, useRef, useState } from 'react'
 
 import {
-	useWattpadStats,
-	WattpadStatsProvider,
 	type StatsType,
+	useWattpadStats,
 	type WattpadStatsData,
+	WattpadStatsProvider,
 } from '@/contexts/WattpadStatsContext'
 
 interface StatItemProps {

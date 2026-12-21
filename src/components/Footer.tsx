@@ -3,12 +3,12 @@ import Link from 'next/link'
 import { ContainerInner, ContainerOuter } from '@/components/Container'
 import { Copyright } from '@/components/Copyright'
 import {
+	EmailIcon,
 	InstagramIcon,
 	TikTokIcon,
 	WattpadIcon,
-	EmailIcon,
 } from '@/components/SocialIcons'
-import { getSocialLinks, getLayoutContent } from '@/lib/content'
+import { getLayoutContent, getSocialLinks } from '@/lib/content'
 import { anneeDuServeur } from '@/lib/copyright'
 
 function SocialLink({

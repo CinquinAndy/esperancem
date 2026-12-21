@@ -1,12 +1,9 @@
-import type { BookType } from '@/lib/pocketbase'
-
 import snapshotFile from '@/data/wattpad-releve.json'
-
-import type { StatsStore, StoredRecord } from './store'
-import type { BookCounts, KnownStats } from './types'
-
+import type { BookType } from '@/lib/pocketbase'
 import { BOOK_TYPES } from './books'
+import type { StatsStore, StoredRecord } from './store'
 import { createPocketBaseStore } from './store'
+import type { BookCounts, KnownStats } from './types'
 import { implausibility } from './validation'
 
 export interface DisplayStats {

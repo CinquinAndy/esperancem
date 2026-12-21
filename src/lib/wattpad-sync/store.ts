@@ -7,11 +7,9 @@ import {
 	createPocketBase,
 	type WattpadStats,
 } from '@/lib/pocketbase'
-
-import type { BookCounts } from './types'
-
 import { BOOK_TYPES } from './books'
 import { formatWattpadShort } from './format'
+import type { BookCounts } from './types'
 import { implausibility, parseExactCount } from './validation'
 
 /** Enregistrement lu dans PocketBase : chiffres exacts validés, ou raison du rejet. */
