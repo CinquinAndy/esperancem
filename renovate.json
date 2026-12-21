@@ -78,9 +78,9 @@
 			"versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?<compatibility>-.+)?$"
 		},
 		{
-			"description": "La production tourne sous Node 22 (RAILPACK_NODE_VERSION=22 dans Coolify, setup-node 22 en CI) : les types de Node restent sur la 22.",
+			"description": "La production tourne sous Node 26 (fichier .node-version, lu par Railpack ; setup-node 26 en CI) : les types de Node ne dépassent pas la 26.",
 			"matchPackageNames": ["@types/node"],
-			"allowedVersions": "<23"
+			"allowedVersions": "<27"
 		},
 		{
 			"description": "TypeScript 7 (réécriture native) est refusé par typescript-eslint, qui demande typescript <6.1.0. On reste sur 6.0.x jusqu'à ce que typescript-eslint l'accepte.",
