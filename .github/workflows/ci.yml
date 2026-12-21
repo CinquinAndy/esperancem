@@ -59,7 +59,7 @@ jobs:
     # Même image qu'en local (scripts/e2e-docker.sh) : les captures de référence en dépendent.
     # La version suit celle de @playwright/test dans package.json (vérifié par l'étape « Version de Playwright »).
     container:
-      image: mcr.microsoft.com/playwright:v1.64.1-noble
+      image: mcr.microsoft.com/playwright:v1.66.1-noble
       options: --ipc=host --init
     env:
       HOME: /root
