@@ -24,7 +24,7 @@
 		"test:visuel:maj": "bash scripts/e2e-docker.sh --update-snapshots",
 		"instantane:maj": "node tests/donnees/extraire-instantane.mjs"
 	},
-	"packageManager": "bun@1.4.5",
+	"packageManager": "bun@1.5.0",
 	"dependencies": {
 		"@headlessui/react": "2.2.10",
 		"@number-flow/react": "0.6.2",
