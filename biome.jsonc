@@ -4,7 +4,7 @@
 	"vcs": { "enabled": true, "clientKind": "git", "useIgnoreFile": true },
 	"files": {
 		"ignoreUnknown": true,
-		// Pages Wattpad enregistrées telles quelles : les tests les lisent avec cheerio, on n'y touche pas.
+		// Pages Wattpad enregistrées telles quelles : elles servent de faux Wattpad aux tests, on n'y touche pas.
 		"includes": ["**", "!tests/fixtures"]
 	},
 	// Même style que l'ancien prettier.config.js : tabulations, 80 colonnes, apostrophes, pas de points-virgules.
