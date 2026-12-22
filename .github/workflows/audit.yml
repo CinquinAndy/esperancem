@@ -1,0 +1,30 @@
+# Audit hebdomadaire des dépendances de main : une faille publiée entre deux PR se voit sans attendre la suivante.
+# Même commande que le job « audit » de ci.yml, où est écrite la marche à suivre en cas d'échec.
+name: Audit hebdomadaire
+
+on:
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: Audit des dépendances de main
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@0c5077e51419868618aeaa5fe8019c62421857d6 # v2.2.0
+        with:
+          bun-version-file: package.json
+      - name: Avis élevés et critiques
+        run: bun audit --audit-level=high

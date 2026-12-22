@@ -23,18 +23,6 @@
 		"automerge": true,
 		"schedule": ["* 0-6 * * 1"]
 	},
-	"customManagers": [
-		{
-			"customType": "regex",
-			"description": "Version de Playwright attendue par le job e2e de la CI (doit suivre l'image du conteneur).",
-			"managerFilePatterns": ["/^\\.github/workflows/ci\\.yml$/"],
-			"matchStrings": [
-				"# renovate: playwright\\s+test \"\\$attendue\" = \"(?<currentValue>[0-9.]+)\""
-			],
-			"depNameTemplate": "@playwright/test",
-			"datasourceTemplate": "npm"
-		}
-	],
 	"packageRules": [
 		{
 			"description": "Next.js et ses paquets liés, ensemble.",
@@ -53,29 +41,13 @@
 		},
 		{
 			"description": "Tailwind CSS et ses paquets.",
-			"matchPackageNames": [
-				"tailwindcss",
-				"/^@tailwindcss\\//",
-				"tailwind-merge"
-			],
+			"matchPackageNames": ["tailwindcss", "/^@tailwindcss\\//"],
 			"groupName": "tailwind"
 		},
 		{
-			"description": "MDX.",
-			"matchPackageNames": ["/^@mdx-js\\//"],
-			"groupName": "mdx"
-		},
-		{
-			"description": "Playwright : le paquet npm, l'image Docker du job e2e et la version vérifiée par la CI bougent ensemble. Pas de fusion automatique : un nouveau Chromium change le rendu au pixel près, il faut régénérer les captures de référence (bun run test:visuel:maj) et les relire avant de fusionner.",
-			"matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
-			"groupName": "playwright",
+			"description": "Playwright : la CI déduit l'image Docker du job e2e de cette version. Pas de fusion automatique : un nouveau Chromium change le rendu au pixel près, il faut régénérer les captures de référence (bun run test:visuel:maj) et les relire avant de fusionner.",
+			"matchPackageNames": ["@playwright/test"],
 			"automerge": false
-		},
-		{
-			"description": "Image Playwright : le tag est v<version>-noble.",
-			"matchDatasources": ["docker"],
-			"matchPackageNames": ["mcr.microsoft.com/playwright"],
-			"versioning": "regex:^v(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)(?<compatibility>-.+)?$"
 		},
 		{
 			"description": "La production tourne sous Node 26 (fichier .node-version, lu par Railpack ; setup-node 26 en CI) : les types de Node ne dépassent pas la 26.",

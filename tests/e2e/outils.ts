@@ -9,10 +9,17 @@ export const HEURE_FIXE = Date.parse('2026-11-03T12:00:00.000Z')
 
 /** Pages publiques du site (src/app : /, /about et la page 404 ; aucune route dynamique). */
 export const ROUTES = [
-	{ chemin: '/', id: 'accueil' },
-	{ chemin: '/about', id: 'a-propos' },
-	{ chemin: '/page-inexistante-test-404', id: '404' },
+	{ chemin: '/', h1: 'autrice française de dark romance', id: 'accueil' },
+	{ chemin: '/about', h1: 'Je suis Espérance Masson', id: 'a-propos' },
+	{ chemin: '/page-inexistante-test-404', h1: 'Page non trouvée', id: '404' },
 ] as const
+
+/** Seule erreur de console admise : le statut 404 du document, quand on ouvre la page 404 elle-même. */
+export const CONSOLE_404 = [
+	'Failed to load resource: the server responded with a status of 404 (Not Found)',
+]
+export const consoleAttendue = (id: (typeof ROUTES)[number]['id']) =>
+	id === '404' ? CONSOLE_404 : []
 
 const EXTERNES_BLOQUES =
 	/umami\.wadefade\.fr|google-analytics|googletagmanager/i

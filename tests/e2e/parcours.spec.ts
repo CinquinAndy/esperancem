@@ -5,7 +5,14 @@
  */
 import { expect, test } from '@playwright/test'
 
-import { instantane, preparer, ROUTES } from './outils'
+import {
+	CONSOLE_404,
+	consoleAttendue,
+	instantane,
+	preparer,
+	ROUTES,
+	stabiliser,
+} from './outils'
 
 const chiffre = (t: string | null) =>
 	t == null ? NaN : Number(t.replace(/\D/g, '') || NaN)
@@ -41,6 +48,31 @@ test.describe('routes', () => {
 	}
 })
 
+test.describe('pages complètes', () => {
+	for (const { chemin, h1, id } of ROUTES) {
+		test(`${id} défilée en entier : titre, images chargées, console vide`, async ({
+			page,
+		}) => {
+			const journal = await preparer(page)
+			await page.goto(chemin)
+			await stabiliser(page)
+			await expect(page.locator('h1')).toHaveCount(1)
+			await expect(page.locator('h1')).toContainText(h1)
+			const images = await page.evaluate(() =>
+				[...document.images].map(i => ({
+					chargee: i.complete && i.naturalWidth > 0,
+					src: i.currentSrc || i.src,
+				}))
+			)
+			// Le portrait de l'autrice est sur chaque page : sans image, le contrôle suivant ne dirait rien.
+			expect(images.length).toBeGreaterThan(0)
+			expect(images.filter(i => !i.chargee).map(i => i.src)).toEqual([])
+			expect(journal.console).toEqual(consoleAttendue(id))
+			expect(journal.nonGet).toEqual([])
+		})
+	}
+})
+
 test.describe('navigation', () => {
 	test('menu du bureau : Accueil ↔ À propos', async ({ page }, info) => {
 		test.skip(info.project.name !== 'bureau', 'menu du bureau')
@@ -63,7 +95,7 @@ test.describe('navigation', () => {
 		page,
 	}, info) => {
 		test.skip(info.project.name !== 'telephone', 'menu du téléphone')
-		await preparer(page)
+		const journal = await preparer(page)
 		await page.goto('/')
 		await page.getByRole('button', { name: 'Menu' }).click()
 		await page.getByRole('link', { name: 'À propos' }).click()
@@ -72,18 +104,23 @@ test.describe('navigation', () => {
 		await page.getByRole('button', { name: 'Menu' }).click()
 		await page.getByRole('button', { name: 'Close menu' }).click()
 		await expect(page.getByRole('button', { name: 'Close menu' })).toBeHidden()
+		expect(journal.console).toEqual([])
 	})
 
 	test('404 : le bouton ramène à l’accueil', async ({ page }) => {
-		await preparer(page)
+		const journal = await preparer(page)
 		await page.goto('/page-inexistante-test-404')
 		await expect(page.locator('h1')).toHaveText('Page non trouvée')
 		await page.getByRole('link', { name: "Retour à l'accueil" }).click()
 		await expect(page).toHaveURL(/\/$/)
+		await expect(page.locator('h1')).toContainText(
+			'autrice française de dark romance'
+		)
+		expect(journal.console).toEqual(CONSOLE_404)
 	})
 
 	test('liens sortants : réseaux, Wattpad et e-mail', async ({ page }) => {
-		await preparer(page)
+		const journal = await preparer(page)
 		await page.goto('/')
 		for (const r of instantane.social_links) {
 			await expect(
@@ -106,6 +143,7 @@ test.describe('navigation', () => {
 		await expect(
 			page.locator('footer a[href="mailto:esperance.masson@gmail.com"]')
 		).toHaveCount(1)
+		expect(journal.console).toEqual([])
 	})
 })
 
@@ -175,7 +213,7 @@ test.describe('copyright', () => {
 			await expect(pied(page)).toHaveText(
 				'© 2026 Espérance Masson. Tous droits réservés.'
 			)
-			expect(journal.console.filter(m => !m.includes('404'))).toEqual([])
+			expect(journal.console).toEqual(consoleAttendue(id))
 		})
 	}
 
@@ -189,6 +227,6 @@ test.describe('copyright', () => {
 		await expect(pied(page)).toHaveText(
 			'© 2027 Espérance Masson. Tous droits réservés.'
 		)
-		expect(journal.console.filter(m => !m.includes('404'))).toEqual([])
+		expect(journal.console).toEqual(CONSOLE_404)
 	})
 })

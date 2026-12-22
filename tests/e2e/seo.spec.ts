@@ -1,76 +1,90 @@
 /**
  * Intégration SEO sur le vrai serveur : titres, description, canonical, Open Graph, Twitter, JSON-LD,
- * robots.txt et sitemap.xml tels que les voit un moteur de recherche (HTML brut, sans JavaScript).
+ * robots.txt et sitemap.xml tels que les voit un moteur de recherche. JavaScript est désactivé : on lit le
+ * HTML envoyé par le serveur, pas la page après hydratation.
  */
-import { expect, test } from '@playwright/test'
-import { load } from 'cheerio'
+import { expect, type Page, test } from '@playwright/test'
 
 import { instantane } from './outils'
+
+test.use({ javaScriptEnabled: false })
 
 // biome-ignore lint/correctness/noEmptyPattern: Playwright exige un objet déstructuré en premier argument.
 test.beforeEach(({}, info) => {
 	test.skip(info.project.name !== 'bureau', 'indépendant de la taille d’écran')
 })
 
-const html = async (request: any, chemin: string) =>
-	load(await (await request.get(chemin)).text())
-const meta = ($: ReturnType<typeof load>, attr: string, nom: string) =>
-	$(`head meta[${attr}="${nom}"]`).attr('content')
+// Lecture directe des attributs (pas toHaveText, qui normalise les espaces) : égalité stricte.
+const meta = (page: Page, attr: string, nom: string) =>
+	page.locator(`head meta[${attr}="${nom}"]`).getAttribute('content')
+const titre = (page: Page) => page.locator('head title').textContent()
 
 test('accueil : métadonnées du CMS (seo_metadata « home »)', async ({
-	request,
+	page,
 }) => {
 	const seo = instantane.seo_metadata[0]
-	const $ = await html(request, '/')
-	expect($('head title').text()).toBe(seo.title)
-	expect(meta($, 'name', 'description')).toBe(seo.description)
-	expect(meta($, 'name', 'keywords')).toBe(seo.keywords.join(','))
-	expect(meta($, 'property', 'og:title')).toBe(seo.og_title)
-	expect(meta($, 'property', 'og:description')).toBe(seo.og_description)
-	expect(meta($, 'property', 'og:url')).toBe(seo.og_url)
-	expect(meta($, 'name', 'twitter:card')).toBe('summary_large_image')
-	expect(meta($, 'name', 'twitter:title')).toBe(seo.twitter_title)
-	expect(meta($, 'name', 'twitter:site')).toBe(seo.twitter_site)
-	expect($('link[rel="canonical"]').attr('href')).toBe('https://esperancem.fr')
-	expect(meta($, 'property', 'og:image')).toMatch(
+	await page.goto('/')
+	expect(await titre(page)).toBe(seo.title)
+	expect(await meta(page, 'name', 'description')).toBe(seo.description)
+	expect(await meta(page, 'name', 'keywords')).toBe(seo.keywords.join(','))
+	expect(await meta(page, 'property', 'og:title')).toBe(seo.og_title)
+	expect(await meta(page, 'property', 'og:description')).toBe(
+		seo.og_description
+	)
+	expect(await meta(page, 'property', 'og:url')).toBe(seo.og_url)
+	expect(await meta(page, 'name', 'twitter:card')).toBe('summary_large_image')
+	expect(await meta(page, 'name', 'twitter:title')).toBe(seo.twitter_title)
+	expect(await meta(page, 'name', 'twitter:site')).toBe(seo.twitter_site)
+	expect(await page.locator('link[rel="canonical"]').getAttribute('href')).toBe(
+		'https://esperancem.fr'
+	)
+	expect(await meta(page, 'property', 'og:image')).toMatch(
 		/^https:\/\/esperancem\.fr\/opengraph-image\?/
 	)
-	expect($('html').attr('lang')).toBe('fr')
-	expect(meta($, 'name', 'robots')).toBe('index, follow')
+	expect(await page.locator('html').getAttribute('lang')).toBe('fr')
+	expect(await meta(page, 'name', 'robots')).toBe('index, follow')
 })
 
 test('à propos : titre avec gabarit, chiffres de lecture dans la description Open Graph', async ({
-	request,
+	page,
 }) => {
-	const $ = await html(request, '/about')
-	expect($('head title').text()).toBe(
+	await page.goto('/about')
+	expect(await titre(page)).toBe(
 		"À propos d'Espérance Masson - Autrice Dark Romance | Cœurs Sombres | Espérance Masson - Autrice"
 	)
 	const lectures = Number(
 		instantane.wattpad_stats.find(s => s.book === 'coeurs-sombres')!
 			.reads_complete
 	)
-	expect(meta($, 'property', 'og:description')).toContain(
+	expect(await meta(page, 'property', 'og:description')).toContain(
 		`plus de ${Math.floor(lectures / 1000)}k+ lecteurs`
 	)
-	expect(meta($, 'property', 'og:url')).toBe('https://esperancem.fr/about')
-	expect(meta($, 'property', 'og:image')).toMatch(
+	expect(await meta(page, 'property', 'og:url')).toBe(
+		'https://esperancem.fr/about'
+	)
+	expect(await meta(page, 'property', 'og:image')).toMatch(
 		/^https:\/\/esperancem\.fr\/about\/opengraph-image\?/
 	)
 })
 
-test('404 : non indexée', async ({ request }) => {
-	const r = await request.get('/page-inexistante-test-404')
-	expect(r.status()).toBe(404)
-	const $ = load(await r.text())
-	expect($('head meta[name="robots"][content="noindex"]').length).toBe(1)
+test('404 : non indexée', async ({ page }) => {
+	const r = await page.goto('/page-inexistante-test-404')
+	expect(r!.status()).toBe(404)
+	await expect(
+		page.locator('head meta[name="robots"][content="noindex"]')
+	).toHaveCount(1)
 })
 
 test('JSON-LD : personne, roman et site, liens des réseaux du CMS', async ({
-	request,
+	page,
 }) => {
-	const $ = await html(request, '/')
-	const ld = JSON.parse($('script[type="application/ld+json"]').first().text())
+	await page.goto('/')
+	const ld = JSON.parse(
+		(await page
+			.locator('script[type="application/ld+json"]')
+			.first()
+			.textContent())!
+	)
 	const types = ld['@graph'].map((n: any) => n['@type'])
 	expect(types).toEqual(['Person', 'Book', 'WebSite'])
 	expect(ld['@graph'][0].sameAs).toEqual(
@@ -90,10 +104,9 @@ test('robots.txt', async ({ request }) => {
 test('sitemap.xml : les deux pages publiques', async ({ request }) => {
 	const r = await request.get('/sitemap.xml')
 	expect(r.headers()['content-type']).toContain('xml')
-	const $ = load(await r.text(), { xml: true })
-	expect(
-		$('url > loc')
-			.toArray()
-			.map(e => $(e).text())
-	).toEqual(['https://esperancem.fr', 'https://esperancem.fr/about'])
+	const adresses = [...(await r.text()).matchAll(/<loc>([^<]*)<\/loc>/g)]
+	expect(adresses.map(m => m[1])).toEqual([
+		'https://esperancem.fr',
+		'https://esperancem.fr/about',
+	])
 })

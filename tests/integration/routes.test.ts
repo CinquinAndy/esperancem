@@ -152,6 +152,27 @@ describe('route de synchro protégée', () => {
 	})
 })
 
+describe('routes d’administration et de revalidation', () => {
+	const cas = [
+		['GET', '/api/admin/wattpad-stats'],
+		['POST', '/api/admin/wattpad-stats'],
+		['POST', '/api/revalidate-stats'],
+	]
+	const jetons: [string, Record<string, string>][] = [
+		['sans jeton', {}],
+		['avec un mauvais jeton', { Authorization: 'Bearer mauvais-jeton' }],
+	]
+	for (const [method, chemin] of cas)
+		for (const [nom, headers] of jetons)
+			test(`${method} ${chemin} ${nom} : 401, rien d’exécuté, aucune écriture`, async () => {
+				const { body, status } = await json(chemin, { headers, method })
+				expect(status).toBe(401)
+				// Rien d'autre que le motif du refus : ni chiffres, ni rapport de synchro, ni `revalidated`.
+				expect(Object.keys(body)).toEqual(['error'])
+				expect(await writes()).toEqual([])
+			})
+})
+
 describe('modes de panne, de bout en bout côté serveur', () => {
 	const cases: [string, string][] = [
 		['403', 'echec-wattpad'],

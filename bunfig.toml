@@ -1,0 +1,6 @@
+[install]
+# Aucune version publiée depuis moins de 3 jours (259200 s), dépendances indirectes comprises : le
+# minimumReleaseAge de Renovate ne couvre pas la maintenance du lockfile. `--frozen-lockfile` n'est pas concerné.
+# Correctif de sécurité urgent, publié depuis moins de 3 jours : ajouter le paquet, à la main et le temps de
+# la mise à jour, à minimumReleaseAgeExcludes = ["paquet"].
+minimumReleaseAge = 259200
