@@ -46,7 +46,7 @@
 		"@types/react-dom": "19.3.0",
 		"husky": "9.1.7",
 		"tailwindcss": "4.3.5",
-		"typescript": "6.0.3"
+		"typescript": "7.1.2"
 	},
 	"overrides": {
 		"postcss": "8.5.35",

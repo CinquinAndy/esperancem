@@ -55,11 +55,6 @@
 			"allowedVersions": "<27"
 		},
 		{
-			"description": "TypeScript 7 (réécriture native) est refusé par typescript-eslint, qui demande typescript <6.1.0. On reste sur 6.0.x jusqu'à ce que typescript-eslint l'accepte.",
-			"matchPackageNames": ["typescript"],
-			"allowedVersions": "<6.1"
-		},
-		{
 			"description": "Paquets en 0.x : une mineure peut tout casser (semver), elle attend une relecture. Les correctifs 0.x restent fusionnés seuls.",
 			"matchCurrentVersion": "<1.0.0",
 			"matchUpdateTypes": ["minor"],
