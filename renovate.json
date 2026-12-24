@@ -5,7 +5,7 @@
 	"schedule": ["* 0-6 * * *"],
 	"dependencyDashboard": true,
 	"rangeStrategy": "bump",
-	"minimumReleaseAge": "3 days",
+	"minimumReleaseAge": "1 day",
 	"internalChecksFilter": "strict",
 	"osvVulnerabilityAlerts": true,
 	"vulnerabilityAlerts": {
@@ -20,6 +20,8 @@
 	"platformAutomerge": true,
 	"lockFileMaintenance": {
 		"enabled": true,
+		"minimumReleaseAge": "1 day",
+		"minimumReleaseAgeBehaviour": "timestamp-optional",
 		"automerge": true,
 		"schedule": ["* 0-6 * * 1"]
 	},

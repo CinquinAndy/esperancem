@@ -1,6 +1,19 @@
 [install]
-# Aucune version publiée depuis moins de 3 jours (259200 s), dépendances indirectes comprises : le
-# minimumReleaseAge de Renovate ne couvre pas la maintenance du lockfile. `--frozen-lockfile` n'est pas concerné.
-# Correctif de sécurité urgent, publié depuis moins de 3 jours : ajouter le paquet, à la main et le temps de
-# la mise à jour, à minimumReleaseAgeExcludes = ["paquet"].
-minimumReleaseAge = 259200
+# Même délai de 1 jour que Renovate, pour toutes les dépendances, directes ou non (en secondes).
+# Celui de Renovate ne voit que les dépendances directes. `--frozen-lockfile` n'est pas concerné.
+minimumReleaseAge = 86400
+# Next et les paquets publiés avec lui sont exclus, pour ne pas bloquer un correctif de sécurité de Next. Bun ne
+# comprend pas `@next/*` : un nouveau @next/swc-* est à ajouter ici. Renovate fait quand même attendre leurs mises
+# à jour normales. Autre correctif de sécurité plus récent : ajouter le nom du paquet le temps de la mise à jour.
+minimumReleaseAgeExcludes = [
+  "next",
+  "@next/env",
+  "@next/swc-darwin-arm64",
+  "@next/swc-darwin-x64",
+  "@next/swc-linux-arm64-gnu",
+  "@next/swc-linux-arm64-musl",
+  "@next/swc-linux-x64-gnu",
+  "@next/swc-linux-x64-musl",
+  "@next/swc-win32-arm64-msvc",
+  "@next/swc-win32-x64-msvc",
+]
