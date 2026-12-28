@@ -78,7 +78,40 @@ export async function preparer(
 	return journal
 }
 
-/** Fait défiler toute la page (images paresseuses), attend polices et images, revient en haut. */
+/**
+ * Attend que les images visibles soient chargées et décodées, puis réellement peintes à l'écran.
+ * Une simple pause ne suffit pas : sur une machine chargée, aucune trame n'est produite pendant 100 ms. L'image
+ * est alors peinte pour la première fois hors écran, et Chromium la rééchantillonne autrement (133 762 pixels
+ * d'écart sur la seconde couverture de l'accueil), avec un résultat stable d'une capture à l'autre.
+ */
+async function peindreVue(page: Page) {
+	await page.evaluate(async () => {
+		const trames = async (n: number) => {
+			for (let i = 0; i < n; i++)
+				await new Promise(r => requestAnimationFrame(r))
+		}
+		// Le défilement est pris en compte : les images paresseuses de cette vue commencent à charger.
+		await trames(2)
+		const visibles = [...document.images].filter(i => {
+			const r = i.getBoundingClientRect()
+			return r.width > 0 && r.bottom > 0 && r.top < window.innerHeight
+		})
+		await Promise.all(
+			visibles.map(async i => {
+				if (!i.complete)
+					await new Promise(r => {
+						i.addEventListener('load', r, { once: true })
+						i.addEventListener('error', r, { once: true })
+					})
+				await i.decode().catch(() => {})
+			})
+		)
+		// La troisième trame ne démarre qu'une fois la première, avec ses images, passée au compositeur.
+		await trames(3)
+	})
+}
+
+/** Fait défiler toute la page en peignant chaque vue (images paresseuses), attend polices et images, revient en haut. */
 export async function stabiliser(page: Page) {
 	const hauteurVue = page.viewportSize()!.height
 	for (let y = 0, i = 0; i < 80; i++) {
@@ -90,6 +123,7 @@ export async function stabiliser(page: Page) {
 			v => window.scrollTo({ behavior: 'instant', top: v }),
 			y
 		)
+		await peindreVue(page)
 		await page.waitForTimeout(100)
 		y += Math.floor(hauteurVue * 0.8)
 	}
@@ -107,4 +141,5 @@ export async function stabiliser(page: Page) {
 			)
 		)
 	})
+	await peindreVue(page)
 }
