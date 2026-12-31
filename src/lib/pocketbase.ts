@@ -7,6 +7,9 @@ const PB_TOKEN = process.env.PB_TOKEN
 // Create PocketBase instance for server-side operations
 export const createPocketBase = () => {
 	const pb = new PocketBase(POCKETBASE_URL)
+	// Since pocketbase 0.30 a client keeps a timer to refresh its token before it expires. With one client per call
+	// they would pile up in memory for days, for a static token that does not need it.
+	pb.autoAuthRefresh(false)
 
 	// Authenticate with admin token if available
 	if (PB_TOKEN) {
